@@ -1,0 +1,249 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{00B2}{\textsuperscript{2}}
+\DeclareUnicodeCharacter{00B3}{\textsuperscript{3}}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry,amsmath,amssymb,graphicx,float,listings,xcolor,hyperref,enumitem}
+\geometry{margin=2.5cm}
+\graphicspath{{Images/}}
+\definecolor{codebg}{RGB}{246,247,249}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,breaklines=true,columns=fullflexible,showstringspaces=false}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\title{Laporan Praktikum Euler Math Toolbox\\Visualisasi Kurva dan Grafik Dua Dimensi (2D)}
+\author{Saskia Dyah Pramesti\\NIM 25030630088}
+\date{2026}
+\begin{document}
+\maketitle
+\tableofcontents\newpage
+\section{Pendahuluan}
+Notebook Tugas Aplikom 4 membahas penggunaan Euler Math Toolbox (EMT) untuk menggambar kurva dan grafik dua dimensi. Fungsi utama yang digunakan adalah \texttt{plot2d()}, yang dapat menampilkan grafik fungsi, data, kurva parametrik, kurva implisit, serta lintasan bilangan kompleks.
+
+Tujuan kegiatan ini adalah mengenali bentuk pemanggilan \texttt{plot2d()}, mengatur rentang dan tampilan grafik, menggambar beberapa kurva sekaligus, serta membaca karakteristik grafik berdasarkan persamaan matematikanya.
+
+\section{Konsep Dasar Plot 2D}
+EMT membedakan koordinat layar dan koordinat plot. Koordinat plot dapat diatur menggunakan \texttt{setplot()}. Perintah \texttt{hold on} mempertahankan gambar sebelumnya agar kurva lain dapat ditambahkan, sedangkan \texttt{reset} mengembalikan pengaturan grafik ke kondisi awal.
+
+Bentuk umum perintah yang digunakan adalah:
+\begin{lstlisting}
+plot2d("ekspresi", xmin, xmax, ymin, ymax)
+\end{lstlisting}
+Batas sumbu-y dapat dihilangkan agar ditentukan secara otomatis. Tanda titik dua (:) pada akhir perintah menampilkan grafik di dalam notebook. Jika perintah diakhiri titik koma (;), gambar dapat disisipkan dengan \texttt{insimg()}.
+
+\section{Materi, Contoh, dan Interpretasi}
+\subsection{1. Grafik fungsi satu variabel: Fungsi langsung}
+Persamaan atau konsep yang digunakan: \[f(x)=x^2-6x+5=(x-3)^2-4\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d("x^2-6*x+5",0,6,-5,6,grid=2,xl="x",yl="y",title="Parabola dengan puncak (3,-4)"):
+\end{lstlisting}
+Interpretasi: Parabola memiliki puncak (3,−4), sumbu simetri x=3, akar x=1 dan x=5, serta titik potong sumbu-y (0,5).
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{01_parabola_akar.png}\caption{Visualisasi fungsi langsung.}\end{figure}
+\subsection{1. Grafik fungsi satu variabel: Trigonometri}
+Persamaan atau konsep yang digunakan: \[g(x)=2\cos(x/2),\quad 0\leq x\leq4\pi\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d("2*cos(x/2)",0,4pi,-2.5,2.5,xl="x",yl="g(x)",color=blue):
+\end{lstlisting}
+Interpretasi: Amplitudo 2 dan periode 4π. Pada interval [0,4π] terdapat satu siklus penuh; minimum −2 terjadi saat x=2$\pi$.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{02_trigonometri.png}\caption{Visualisasi trigonometri.}\end{figure}
+\subsection{2. Rumus dalam variabel ekspresi: Rumus kubik tersimpan}
+Persamaan atau konsep yang digunakan: \[p(x)=x^3-3x\]
+Perintah EMT:
+\begin{lstlisting}
+rumus21 := "x^3-3*x";
+plot2d(rumus21,-2.5,2.5,-4,4,color=red,title="Ekspresi disimpan dalam variabel"):
+\end{lstlisting}
+Interpretasi: Akar fungsi adalah −√3, 0, dan √3. Ekstrem lokal berada di (−1,2) dan (1,−2). Rumus dapat digunakan kembali melalui variabel.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{03_kubik_variabel.png}\caption{Visualisasi rumus kubik tersimpan.}\end{figure}
+\subsection{2. Rumus dalam variabel ekspresi: Eksponensial nilai mutlak}
+Persamaan atau konsep yang digunakan: \[q(x)=e^{-|x|}\]
+Perintah EMT:
+\begin{lstlisting}
+rumus22 := "exp(-abs(x))";
+plot2d(rumus22,-4,4,0,1.1,thickness=2,color=blue):
+\end{lstlisting}
+Interpretasi: Fungsi genap, simetris terhadap sumbu-y, bernilai maksimum 1 di x=0, dan mendekati 0 saat |x| membesar.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{04_eksponensial_abs.png}\caption{Visualisasi eksponensial nilai mutlak.}\end{figure}
+\subsection{3. Grafik fungsi numerik: Fungsi kuadrat numerik}
+Persamaan atau konsep yang digunakan: \[h(x)=4-x^2\]
+Perintah EMT:
+\begin{lstlisting}
+function f31(x) := 4-x^2
+plot2d("f31",-3,3,-6,5,grid=2,title="Fungsi numerik f31(x)=4-x^2"):
+\end{lstlisting}
+Interpretasi: Puncak grafik berada di (0,4), sedangkan akar-akarnya adalah x=−2 dan x=2. Fungsi didefinisikan lebih dahulu lalu dipanggil berdasarkan nama.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{05_fungsi_numerik.png}\caption{Visualisasi fungsi kuadrat numerik.}\end{figure}
+\subsection{3. Grafik fungsi numerik: Fungsi numerik berparameter}
+Persamaan atau konsep yang digunakan: \[w(x)=a\sin(x)e^{-x/6},\quad a=2\]
+Perintah EMT:
+\begin{lstlisting}
+function f32(x,a) := a*sin(x)*exp(-x/6)
+plot2d("f32",0,12;2,c=-2,d=2,title="Osilasi teredam, a=2"):
+\end{lstlisting}
+Interpretasi: Amplitudo awal 2 menyusut mengikuti faktor $e^{-x/6}$. Grafik memotong sumbu-x pada kelipatan π.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{06_osilasi_teredam.png}\caption{Visualisasi fungsi numerik berparameter.}\end{figure}
+\subsection{4. Grafik fungsi simbolik: Fungsi kubik dan turunannya}
+Persamaan atau konsep yang digunakan: \[f(x)=x^3-6x^2+9x,\quad f'(x)=3x^2-12x+9\]
+Perintah EMT:
+\begin{lstlisting}
+function f41(x) &= x^3-6*x^2+9*x;
+plot2d(&f41(x),a=-1,b=5,c=-2,d=6,grid=2,xl="x",yl="y"); ...
+plot2d(&diff(f41(x),x),>add,color=red,style="--"):
+\end{lstlisting}
+Interpretasi: Turunan bernilai nol di x=1 dan x=3. Titik tersebut menunjukkan maksimum lokal (1,4) dan minimum lokal (3,0).
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{07_fungsi_dan_turunan.png}\caption{Visualisasi fungsi kubik dan turunannya.}\end{figure}
+\subsection{4. Grafik fungsi simbolik: Eksponensial simbolik}
+Persamaan atau konsep yang digunakan: \[u(x)=e^{-x}\cos(2x)\]
+Perintah EMT:
+\begin{lstlisting}
+expr42 &= exp(-x)*cos(2*x);
+plot2d(expr42,0,3pi,-0.6,1.1,thickness=2,title="Osilasi dengan peluruhan eksponensial"):
+\end{lstlisting}
+Interpretasi: Fungsi kosinus berosilasi dengan periode π, sementara faktor $e^{-x}$ membuat amplitudonya semakin kecil.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{08_eksponensial_kosinus.png}\caption{Visualisasi eksponensial simbolik.}\end{figure}
+\subsection{5. Beberapa kurva di jendela berbeda: Empat gelombang sinus}
+Persamaan atau konsep yang digunakan: \[y_n=\sin(nx),\quad n=1,2,3,4\]
+Perintah EMT:
+\begin{lstlisting}
+figure(2,2); ...
+for n=1 to 4; figure(n); plot2d("sin("+n+"*x)",0,2pi); end; ...
+figure(0):
+\end{lstlisting}
+Interpretasi: Empat panel memperlihatkan n siklus pada interval 0 sampai 2$\pi$. Periode masing-masing adalah 2$\pi$/n.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{09_panel_gelombang.png}\caption{Visualisasi empat gelombang sinus.}\end{figure}
+\subsection{6. Beberapa kurva dalam satu bidang: Perbandingan x² dan x³}
+Persamaan atau konsep yang digunakan: \[y=x^2\quad\mathrm{dan}\quad y=x^3\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d(["x^2","x^3"],-1.2,1.5,-1.5,2.5, ...
+  color=[black,red],style=["-","--"],title="x^2 dan x^3"):
+\end{lstlisting}
+Interpretasi: Kedua kurva berpotongan di x=0 dan x=1. Pada 0<x<1, x² lebih besar daripada x³.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{10_dua_kurva.png}\caption{Visualisasi perbandingan x² dan x³.}\end{figure}
+\subsection{6. Beberapa kurva dalam satu bidang: Garis singgung logaritma}
+Persamaan atau konsep yang digunakan: \[f(x)=\ln x,\quad y=x-1\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d(["log(x)","x-1"],0.2,3,-1.8,1.5, ...
+  color=[blue,red],style=["-","--"],title="ln(x) dan garis singgung di x=1"):
+\end{lstlisting}
+Interpretasi: Turunan ln(x) di x=1 adalah 1, sehingga garis y=x−1 menyinggung kurva di (1,0).
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{11_garis_singgung.png}\caption{Visualisasi garis singgung logaritma.}\end{figure}
+\subsection{7. Label dan legenda: Label titik maksimum}
+Persamaan atau konsep yang digunakan: \[y=xe^{-x},\quad 0\leq x\leq6\]
+Perintah EMT:
+\begin{lstlisting}
+expr71 := "x*exp(-x)"; ...
+plot2d(expr71,0,6,title="y="+expr71,xl="x",yl="y"); ...
+label("Maks",1,expr71(1),pos="lc"):
+\end{lstlisting}
+Interpretasi: Turunan y′=(1-x)$e^{-x}$ bernilai nol di x=1. Nilai maksimum adalah 1/e sekitar 0,368; perintah label menandai titik tersebut.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{12_gaya_kurva.png}\caption{Visualisasi label titik maksimum.}\end{figure}
+\subsection{8. Ukuran, gaya, dan warna kurva: Pengaturan tampilan}
+Persamaan atau konsep yang digunakan: \[y=\frac{1}{1+x^2}\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d("1/(1+x^2)",a=-3,b=3,c=0,d=1.1,color=green,thickness=3,style="-.-",title="Kurva lonceng Cauchy"):
+\end{lstlisting}
+Interpretasi: Opsi warna, ketebalan, dan jenis garis mengubah tampilan tanpa mengubah fungsi matematikanya.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{12_gaya_kurva.png}\caption{Visualisasi pengaturan tampilan.}\end{figure}
+\subsection{9. Sekumpulan kurva dengan satu plot2d: Tiga gelombang sinus}
+Persamaan atau konsep yang digunakan: \[y=\sin x,\quad y=\sin 2x,\quad y=\sin 3x\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d(["sin(x)","sin(2*x)","sin(3*x)"],0,2pi,color=[red,green,blue], ...):
+\end{lstlisting}
+Interpretasi: Satu pemanggilan plot2d dapat menampilkan beberapa fungsi sehingga perbandingan bentuk dan frekuensinya mudah dilakukan.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{13_sekumpulan_kurva.png}\caption{Visualisasi tiga gelombang sinus.}\end{figure}
+\subsection{10. Grafik interaktif: Parabola dengan parameter}
+Persamaan atau konsep yang digunakan: \[y=ax^2-x\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d({{"a*x^2-x",a=1}},>user,title="Tekan tombol + atau -!"):
+\end{lstlisting}
+Interpretasi: Parameter a dapat diubah saat interaksi. Untuk a=1, akar grafik adalah 0 dan 1, dengan puncak (1/2,−1/4).
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{03_kubik_variabel.png}\caption{Visualisasi parabola dengan parameter.}\end{figure}
+\subsection{11. Grafik fungsi parametrik: Elips}
+Persamaan atau konsep yang digunakan: \[x(t)=4\cos t,\quad y(t)=2\sin t\]
+Perintah EMT:
+\begin{lstlisting}
+t=linspace(0,2pi,600);
+plot2d(4*cos(t),2*sin(t),r=5,title="Elips semisumbu 4 dan 2"):
+\end{lstlisting}
+Interpretasi: Eliminasi parameter menghasilkan x²/16+y²/4=1. Elips memiliki semisumbu mendatar 4 dan tegak 2.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{14_elips_parametrik.png}\caption{Visualisasi elips.}\end{figure}
+\subsection{12. Grafik fungsi implisit: Lingkaran}
+Persamaan atau konsep yang digunakan: \[(x-1)^2+y^2=4\]
+Perintah EMT:
+\begin{lstlisting}
+plot2d("(x-1)^2+y^2-4",r=4,level=0,contourcolor=blue,title="Lingkaran pusat (1,0), r=2"):
+\end{lstlisting}
+Interpretasi: Lingkaran berpusat di (1,0) dengan jari-jari 2. level=0 meminta EMT menggambar himpunan titik yang memenuhi persamaan implisit.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{15_lingkaran_implisit.png}\caption{Visualisasi lingkaran.}\end{figure}
+\subsection{13. Grafik fungsi kompleks: Lingkaran pada bidang kompleks}
+Persamaan atau konsep yang digunakan: \[z(t)=2e^{it},\quad 0\leq t\leq2\pi\]
+Perintah EMT:
+\begin{lstlisting}
+t=linspace(0,2pi,500);
+plot2d(2*exp(I*t),r=3,title="Lingkaran radius 2 di bidang kompleks"):
+\end{lstlisting}
+Interpretasi: Bagian real adalah 2cos(t) dan bagian imajiner 2sin(t). Karena |z|=2, lintasannya lingkaran berjari-jari 2.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{16_bidang_kompleks.png}\caption{Visualisasi lingkaran pada bidang kompleks.}\end{figure}
+\subsection{14. Daerah yang dibatasi kurva: Daerah antara garis dan parabola}
+Persamaan atau konsep yang digunakan: \[0\leq x\leq1,\quad A=\int_0^1(x-x^2)\,dx=\frac16\]
+Perintah EMT:
+\begin{lstlisting}
+t=linspace(0,1,201); r=1-t;
+x=t|r; y=t|r^2;
+plot2d(x,y,>filled,style="#",fillcolor=lightgray, ...):
+\end{lstlisting}
+Interpretasi: Garis y=x berada di atas parabola y=x² pada interval terbuka (0,1). Luas daerah adalah 1/6 satuan luas.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{17_daerah_antara_kurva.png}\caption{Visualisasi daerah antara garis dan parabola.}\end{figure}
+\subsection{15. Menggambar segi banyak: Segi delapan beraturan}
+Persamaan atau konsep yang digunakan: \[(x_k,y_k)=(\cos(2\pi k/8),\sin(2\pi k/8))\]
+Perintah EMT:
+\begin{lstlisting}
+t=linspace(0,2pi,9);
+plot2d(cos(t),sin(t),r=1.2,>filled,style="/",fillcolor=red,title="Segi delapan beraturan"):
+\end{lstlisting}
+Interpretasi: Titik awal diulang untuk menutup poligon. Delapan titik berbeda membentuk delapan sisi; luasnya 2√2 untuk jari-jari lingkaran luar 1.
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{18_segi_delapan.png}\caption{Visualisasi segi delapan beraturan.}\end{figure}
+\section{Latihan Tambahan}
+\subsection{Latihan C.1: Transformasi grafik sinus}
+Diberikan \(f(x)=-2\sin(2x)+1\), untuk \(-\pi\leq x\leq\pi\). Amplitudo adalah 2, periode \(\pi\), garis tengah \(y=1\), dan jangkauan \([-1,3]\).
+\begin{lstlisting}
+plot2d("-2*sin(2*x)+1",-pi,pi,-1.5,3.5, ...
+  title="Gelombang sinus terbalik",xl="x",yl="f(x)",color=blue):
+\end{lstlisting}
+\begin{figure}[H]\centering\includegraphics[width=.78\textwidth]{19_latihan_sinus.png}\caption{Grafik transformasi sinus.}\end{figure}
+
+\subsection{Latihan C.2: Persamaan parametrik parabola mendatar}
+Diberikan \(x(t)=t^2-2\) dan \(y(t)=t+1\), untuk \(-3\leq t\leq3\). Dari \(y=t+1\), diperoleh \(t=y-1\), sehingga \(x=(y-1)^2-2\). Grafik merupakan parabola mendatar dengan puncak \((-2,1)\).
+\begin{lstlisting}
+t=linspace(-3,3,400);
+plot2d(t^2-2,t+1,a=-3,b=8,c=-3,d=5,title="Parabola mendatar"):
+\end{lstlisting}
+\begin{figure}[H]\centering\includegraphics[width=.78\textwidth]{20_latihan_parametrik.png}\caption{Grafik parametrik parabola mendatar.}\end{figure}
+
+\subsection{Latihan C.3: Luas di antara dua kurva}
+Daerah dibatasi oleh \(f(x)=4-x^2\) dan \(g(x)=x+2\). Titik potong diperoleh dari \(4-x^2=x+2\), yaitu \(x=-2\) dan \(x=1\). Luas daerah:
+\[A=\int_{-2}^{1}\big[(4-x^2)-(x+2)\big]dx=\frac92=4{,}5.\]
+\begin{lstlisting}
+t=linspace(-2,1,301); r=-1-t;
+x=t|r; y=(4-t^2)|(r+2);
+plot2d(x,y,>filled,style="#",fillcolor=lightgray, ...
+  a=-3,b=2,c=-1,d=5,title="Daerah antara parabola dan garis"):
+\end{lstlisting}
+\begin{figure}[H]\centering\includegraphics[width=.78\textwidth]{21_latihan_luas.png}\caption{Daerah yang dibatasi parabola dan garis.}\end{figure}
+
+\section{Kesimpulan}
+Euler Math Toolbox menyediakan fasilitas untuk menggambar berbagai bentuk grafik dua dimensi melalui \texttt{plot2d()}. Grafik dapat dibuat dari ekspresi langsung, fungsi numerik, fungsi simbolik, kumpulan kurva, parameter, persamaan parametrik, persamaan implisit, dan bilangan kompleks. Pengaturan rentang, warna, ketebalan, label, legenda, serta panel membantu menghasilkan visualisasi yang lebih mudah dibaca. Interpretasi grafik tetap perlu dikaitkan dengan sifat matematis fungsi, seperti akar, titik ekstrem, periode, simetri, dan luas daerah.
+
+\section{Catatan Penggunaan}
+Kode EMT pada laporan dipertahankan mengikuti notebook sumber. Gambar yang disertakan merupakan visualisasi ulang berdasarkan persamaan pada notebook, bukan tangkapan layar langsung dari aplikasi EMT. Untuk bukti pelaksanaan di EMT, jalankan kode pada file \texttt{Tugas\_Aplikom\_4\_EMT.en} dan tambahkan tangkapan layar asli apabila diminta dosen.
+\end{document}
