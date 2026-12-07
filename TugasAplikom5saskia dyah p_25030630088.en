@@ -1,0 +1,101 @@
+﻿% * Tugas 5 - Plot 3D dengan EMT: Talang Bergelombang yang Melengkung
+% 
+% Nama : Saskia Dyah Pramesti
+% NIM  : 25030630088
+% 
+% Soal: modifikasi gambar "talang bergelombang" z = x^2 + x sin(y) agar tidak lurus, melainkan
+% melengkung atau melingkar, baik melingkar secara mendatar maupun melingkar turun atau naik
+% (seperti papan peluncur pada kolam renang). Temukan rumusnya.
+% * Gambar Awal (Talang Lurus)
+% 
+% Pada z = x^2 + x sin(y), sumbu y adalah arah memanjang talang, dan x adalah arah melintang.
+% Penampang melintang berbentuk parabola x^2 (talang terbuka ke atas), dan suku x sin(y)
+% membuat dasar talang bergelombang sepanjang y.
+>aspect(1.5); plot3d("x^2+x*sin(y)",-5,5,0,6*pi):
+% * Ide Penyelesaian
+% 
+% Talang lurus diparameterkan sebagai permukaan (x, y, z) dengan z = h(x,y) = x^2 + x sin(y).
+% Agar talang melengkung, kita pertahankan dua hal dari talang lurus: y sebagai panjang busur
+% (jarak sepanjang garis tengah talang) dan x sebagai jarak melintang dari garis tengah.
+% Lalu garis tengah talang (semula lurus) kita lengkungkan, dan profil tinggi h(x,y) tetap
+% dipasang tegak lurus terhadap garis tengah. Hasilnya adalah permukaan parametrik
+% (X(x,y), Y(x,y), Z(x,y)) yang digambar dengan plot3d(X,Y,Z), dengan x sebagai vektor baris
+% dan y sebagai vektor kolom sehingga X, Y, Z menjadi matriks.
+% * Kasus 1: Melingkar Mendatar (Tikungan pada Bidang Datar)
+% 
+% Garis tengah talang dibengkokkan menjadi busur lingkaran berjari-jari R pada bidang xy.
+% Karena y adalah panjang busur, sudut putarnya t = y/R. Titik yang berjarak x ke arah
+% melintang berada pada jari-jari R + x dari pusat putaran, sehingga:
+% 
+%   X = (R + x) cos(y/R),   Y = (R + x) sin(y/R),   Z = x^2 + x sin(y).
+% 
+% Syarat: |x| < R agar R + x > 0 (talang tidak melewati pusat putaran).
+>function talangMendatar (R,k,L,w) ...
+$  x=linspace(-w,w,41); y=linspace(0,L,300)';
+$  X=(R+x)*cos(y/R); Y=(R+x)*sin(y/R); Z=x^2+x*sin(y)+k*y;
+$  return {X,Y,Z};
+$endfunction
+% Parameter k pada fungsi di atas mengatur kemiringan (dipakai pada kasus 2 dan 3). Untuk
+% tikungan datar, k = 0. Di sini R=8, panjang 6 pi, lebar x dari -3 sampai 3.
+>{X,Y,Z}=talangMendatar(8,0,6*pi,3);
+>plot3d(X,Y,Z,>hue,<frame,height=40°,angle=-30°,zoom=3.5):
+% * Kasus 2: Melingkar Turun (Spiral Menurun seperti Seluncuran Kolam Renang)
+% 
+% Tambahkan penurunan tinggi yang sebanding dengan panjang lintasan, yaitu suku k y dengan
+% k < 0. Garis tengahnya menjadi heliks (spiral) yang menurun:
+% 
+%   X = (R + x) cos(y/R),   Y = (R + x) sin(y/R),   Z = x^2 + x sin(y) + k y,   k < 0.
+% 
+% Satu putaran penuh memerlukan panjang 2 pi R, dan turun sebesar 2 pi R |k|. Dengan R=3,
+% k=-0.4, dan panjang 9 pi, talang berputar 1,5 kali dan turun sekitar 11,3 satuan.
+% Penurunan tiap putaran (sekitar 7,5) lebih besar dari tinggi dinding talang, sehingga
+% putaran-putaran tidak saling menembus.
+>{X,Y,Z}=talangMendatar(3,-0.4,9*pi,2);
+>plot3d(X,Y,Z,>hue,<frame,height=30°,angle=-30°,zoom=3.5):
+% * Kasus 3: Melingkar Naik (Spiral Menanjak)
+% 
+% Cukup ubah tanda k menjadi positif (k > 0).
+>{X,Y,Z}=talangMendatar(3,0.4,9*pi,2);
+>plot3d(X,Y,Z,>hue,<frame,height=30°,angle=-30°,zoom=3.5):
+% * Kasus 4: Melengkung pada Bidang Tegak (Papan Peluncur Turun atau Naik)
+% 
+% Sekarang garis tengah dibengkokkan pada bidang tegak (bidang yz), seperti papan luncur yang
+% melengkung turun atau naik, sedangkan arah melintang x tetap lurus. Misalkan jari-jari
+% kelengkungan R, sudut p = y/R, dan s = +1 untuk lengkung naik atau s = -1 untuk lengkung
+% turun. Garis tengahnya adalah
+% 
+%   (0, R sin p, s R (1 - cos p)),
+% 
+% dengan vektor singgung (0, cos p, s sin p), sehingga vektor normal "atas" (tegak lurus
+% garis tengah dan menuju sisi atas talang) adalah n = (0, -s sin p, cos p).
+% Profil tinggi h = x^2 + x sin(y) dipasang searah n:
+% 
+%   X = x,
+%   Y = R sin p - s h sin p,
+%   Z = s R (1 - cos p) + h cos p,    dengan h = x^2 + x sin(y) dan p = y/R.
+% 
+% Bila s = 0 diperoleh talang lurus semula (batas untuk R besar). Syarat agar permukaan tidak
+% terlipat untuk lengkung naik: h < R.
+>function talangVertikal (R,s,L,w) ...
+$  x=linspace(-w,w,41); y=linspace(0,L,300)'; p=y/R; h=x^2+x*sin(y);
+$  X=x+0*y; Y=R*sin(p)-s*h*sin(p); Z=s*R*(1-cos(p))+h*cos(p);
+$  return {X,Y,Z};
+$endfunction
+% Lengkung turun (s=-1), R=15, panjang 6 pi:
+>{X,Y,Z}=talangVertikal(15,-1,6*pi,2);
+>plot3d(X,Y,Z,>hue,<frame,height=20°,angle=-60°,zoom=3.5):
+% Lengkung naik (s=1):
+>{X,Y,Z}=talangVertikal(15,1,6*pi,2);
+>plot3d(X,Y,Z,>hue,<frame,height=20°,angle=-60°,zoom=3.5):
+% * Pengecekan Rumus
+% 
+% 1. Pada kasus 1 dan 4, panjang garis tengah sama dengan y (y adalah panjang busur), sehingga
+% panjang dan gelombang talang sama dengan talang lurus awal, hanya bentuknya yang melengkung.
+% 2. Untuk R menuju tak hingga, kasus 1 kembali menjadi talang lurus: (R + x) cos(y/R) menuju R + x
+% dan R sin(y/R) menuju y, yaitu garis lurus dengan penampang yang sama.
+% 3. Pengecekan numerik: pada kasus 1 jarak titik garis tengah (x=0) ke pusat putaran harus
+% selalu R.
+>{X,Y,Z}=talangMendatar(8,0,6*pi,3);
+>j=sqrt(X[,21]^2+Y[,21]^2); min(j), max(j)
+% Hasil: min dan max keduanya 8 (kolom ke-21 adalah x=0).
+>
